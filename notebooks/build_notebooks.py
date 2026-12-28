@@ -478,9 +478,9 @@ def notebook_1(show_solutions: bool) -> dict[str, Any]:
             \begin{aligned}
             \Pr(x_1x_2)
             &=\sum_{s_0,s_1,s_2}
-              \eta_{s_0}^{(\emptyset)}
+              \eta_{s_0}^{(\epsilon)}
               T^{(x_1)}_{s_0s_1}T^{(x_2)}_{s_1s_2}\\
-            &=\eta^{(\emptyset)}T^{(x_1)}T^{(x_2)}\mathbf 1.
+            &=\eta^{(\epsilon)}T^{(x_1)}T^{(x_2)}\mathbf 1.
             \end{aligned}
             $$
 
