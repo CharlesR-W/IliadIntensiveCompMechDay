@@ -51,6 +51,9 @@ def code(source: str, tags: list[str] | None = None) -> dict[str, Any]:
     if "provided-code" in actual_tags:
         metadata["collapsed"] = True
         metadata["jupyter"] = {"source_hidden": True}
+        # Colab hides the code of a cell only in form view, which needs a title.
+        metadata["cellView"] = "form"
+        source = "# @title " + source.removeprefix("# ")
     return {
         "cell_type": "code",
         "execution_count": None,
@@ -98,7 +101,7 @@ def plato_geometry_epigraph() -> dict[str, Any]:
         > “God always geometrizes.”
         >
         > — Saying attributed to **Plato**, reported by **Plutarch**,
-        > [*Table Talk* 8.2 (*Moralia* 718B–C)](https://topostext.org/work/297#718B)
+        > [*Table Talk* 8.2 (*Moralia* 718B–C)](https://topostext.org/work/297#718b)
         """,
         ["epigraph"],
     )
@@ -475,9 +478,9 @@ def notebook_1(show_solutions: bool) -> dict[str, Any]:
             \begin{aligned}
             \Pr(x_1x_2)
             &=\sum_{s_0,s_1,s_2}
-              \eta_{s_0}^{(\emptyset)}
+              \eta_{s_0}^{(\epsilon)}
               T^{(x_1)}_{s_0s_1}T^{(x_2)}_{s_1s_2}\\
-            &=\eta^{(\emptyset)}T^{(x_1)}T^{(x_2)}\mathbf 1.
+            &=\eta^{(\epsilon)}T^{(x_1)}T^{(x_2)}\mathbf 1.
             \end{aligned}
             $$
 
@@ -1584,7 +1587,7 @@ def notebook_2(show_solutions: bool) -> dict[str, Any]:
             ax.add_patch(Rectangle((5.02, 2.20), 3.70, .75,
                                    fc="#f4eafb", ec="#76509a", lw=1.4))
             ax.text(6.87, 2.57,
-                    r"RRXOR: concat $[a_1;\ldots;a_4]\in\mathbb{R}^{256}$",
+                    "RRXOR: concatenated residual streams of all layers",
                     ha="center", va="center", fontsize=8.8,
                     color="#5c3b7b")
             for output_x in layer_outputs:
@@ -1954,6 +1957,7 @@ def notebook_2(show_solutions: bool) -> dict[str, Any]:
             should all be visible on that sketch.
 
             <details><summary>Hint</summary>
+
             Pair two views of the **same history**. The exact label comes from
             Bayesian filtering in the known generator, not from the model.
             </details>
@@ -2528,8 +2532,8 @@ def notebook_2(show_solutions: bool) -> dict[str, Any]:
         ),
         response(
             r"""
-            An unconstrained affine regression does not enforce nonnegativity or
-            sum-to-one, so noise can place predictions outside the simplex.
+            An unconstrained affine regression does not enforce nonnegativity,
+            so noise can place predictions outside the simplex.
             Ground-truth colors preserve point identity: nearby colors in the
             recovered plot mean that nearby true beliefs remain nearby after
             projection. Coloring by the predictions themselves could make a
@@ -2657,7 +2661,7 @@ def notebook_2(show_solutions: bool) -> dict[str, Any]:
             therefore establish a reported fitted affine correspondence, not
             verified out-of-sample generalization. Repeating the analysis on
             held-out RRXOR histories is a necessary next control, especially for
-            the 256-dimensional concatenated representation.
+            the high-dimensional concatenated representation.
 
             Read the evidence in [Shai et al. (2024), Figure
             7](https://arxiv.org/html/2405.15943#S3.F7): panel C shows the
@@ -2822,6 +2826,7 @@ def notebook_2(show_solutions: bool) -> dict[str, Any]:
             This is a quick transcription check, not a programming exercise.
 
             <details><summary>API hint</summary>
+
             `np.linalg.pinv(M)` computes $M^+$, and matrix multiplication uses
             `@`.
             </details>
@@ -3272,11 +3277,13 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
                upper bound follow from a finite block?
 
             <details><summary>Hint 1</summary>
+
             Concatenate the row word and column word. Thus the entry in row `0`,
             column `1` is $\Pr(01)$, not $\Pr(1\mid0)$.
             </details>
 
             <details><summary>Hint 2</summary>
+
             The empty suffix gives $H_{h,\epsilon}=\Pr(h)$, while the next symbol
             must be either `0` or `1`.
             </details>
@@ -3393,14 +3400,14 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
                What distinction does normalization remove?
             3. The finite rows agree only on $\{\epsilon,0,1\}$. Why does that
                not yet prove $0\sim10$ under the all-tests definition?
-            4. Now adopt the simplest first-order continuation proposed in CORE
-               1. Show that every nonempty history ending in `0` is equivalent,
+            4. Now adopt the simplest first-order continuation proposed in CORE 1.
+               Show that every nonempty history ending in `0` is equivalent,
                and likewise for `1`. Identify the two recurrent predictive
                states and label their token-conditioned transitions. Is
                $\epsilon$ equivalent to either one, or is it a distinct
                transient predictive state?
 
-            <details><summary>Hint</summary>
+            <details><summary>Hint 1</summary>
             $H_{10,\cdot}=(\Pr(10),\Pr(100),\Pr(101))$.
             </details>
 
@@ -3493,8 +3500,8 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
                 ax.text(*label_xy, label, ha="center", va="center", fontsize=11,
                         bbox=dict(boxstyle="round,pad=.2", fc="white", ec="none"))
 
-            edge("C0", "C1", r"1 : $\frac{1}{4}$", .10, (1.5, .27))
-            edge("C1", "C0", r"0 : $\frac{1}{2}$", .10, (1.5, -.32))
+            edge("C0", "C1", r"1 : $\frac{1}{4}$", -.10, (1.5, .27))
+            edge("C1", "C0", r"0 : $\frac{1}{2}$", -.10, (1.5, -.32))
 
             def loop(name, label, above=True):
                 center = pos[name]
@@ -3600,6 +3607,7 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
             </details>
 
             <details><summary>Hint 2</summary>
+
             For the update after `0`, compute
             $p'=\Pr(00\mid h)/\Pr(0\mid h)$; use the analogous expression after
             `1`.
@@ -3811,6 +3819,7 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
                relationship between HMM beliefs and PSR coordinates.
 
             <details><summary>Hint 1</summary>
+
             From $S_0$, `0` is certain; from $S_1$, it is impossible; from
             $S_R$, it has probability $1/2$. Two zeros in a row can begin only
             from $S_R$.
@@ -3948,7 +3957,7 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
             f(w)=\sum_{x\in\mathcal A}f(wx).
             $$
 
-            Equivalently, the weights sum to one separately at every fixed word
+            Consequently, the weights sum to one separately at every fixed word
             length. This is not a probability distribution over the set of all
             finite words. To model probabilities of **completed** finite strings
             instead, one needs termination semantics, usually an end-of-sequence
@@ -4448,7 +4457,7 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
               Hankel singular values—the singular values of the past-to-future
               Hankel operator.
             - **Balanced truncation.** Retaining the first $r$ balanced
-              coordinates preserves asymptotic stability and, in both standard
+              coordinates (with $\sigma_r>\sigma_{r+1}$) preserves asymptotic stability and, in both standard
               discrete- and continuous-time settings, obeys
 
               $$
