@@ -2531,8 +2531,8 @@ def notebook_2(show_solutions: bool) -> dict[str, Any]:
         ),
         response(
             r"""
-            An unconstrained affine regression does not enforce nonnegativity or
-            sum-to-one, so noise can place predictions outside the simplex.
+            An unconstrained affine regression does not enforce nonnegativity,
+            so noise can place predictions outside the simplex.
             Ground-truth colors preserve point identity: nearby colors in the
             recovered plot mean that nearby true beliefs remain nearby after
             projection. Coloring by the predictions themselves could make a
