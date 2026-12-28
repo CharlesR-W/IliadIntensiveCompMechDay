@@ -3493,8 +3493,8 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
                 ax.text(*label_xy, label, ha="center", va="center", fontsize=11,
                         bbox=dict(boxstyle="round,pad=.2", fc="white", ec="none"))
 
-            edge("C0", "C1", r"1 : $\frac{1}{4}$", .10, (1.5, .27))
-            edge("C1", "C0", r"0 : $\frac{1}{2}$", .10, (1.5, -.32))
+            edge("C0", "C1", r"1 : $\frac{1}{4}$", -.10, (1.5, .27))
+            edge("C1", "C0", r"0 : $\frac{1}{2}$", -.10, (1.5, -.32))
 
             def loop(name, label, above=True):
                 center = pos[name]
