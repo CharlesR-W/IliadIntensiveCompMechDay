@@ -1587,7 +1587,7 @@ def notebook_2(show_solutions: bool) -> dict[str, Any]:
             ax.add_patch(Rectangle((5.02, 2.20), 3.70, .75,
                                    fc="#f4eafb", ec="#76509a", lw=1.4))
             ax.text(6.87, 2.57,
-                    r"RRXOR: concat $[a_1;\ldots;a_4]\in\mathbb{R}^{256}$",
+                    "RRXOR: concatenated residual streams of all layers",
                     ha="center", va="center", fontsize=8.8,
                     color="#5c3b7b")
             for output_x in layer_outputs:
@@ -2660,7 +2660,7 @@ def notebook_2(show_solutions: bool) -> dict[str, Any]:
             therefore establish a reported fitted affine correspondence, not
             verified out-of-sample generalization. Repeating the analysis on
             held-out RRXOR histories is a necessary next control, especially for
-            the 256-dimensional concatenated representation.
+            the high-dimensional concatenated representation.
 
             Read the evidence in [Shai et al. (2024), Figure
             7](https://arxiv.org/html/2405.15943#S3.F7): panel C shows the
