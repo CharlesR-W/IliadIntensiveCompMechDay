@@ -1957,6 +1957,7 @@ def notebook_2(show_solutions: bool) -> dict[str, Any]:
             should all be visible on that sketch.
 
             <details><summary>Hint</summary>
+
             Pair two views of the **same history**. The exact label comes from
             Bayesian filtering in the known generator, not from the model.
             </details>
@@ -2825,6 +2826,7 @@ def notebook_2(show_solutions: bool) -> dict[str, Any]:
             This is a quick transcription check, not a programming exercise.
 
             <details><summary>API hint</summary>
+
             `np.linalg.pinv(M)` computes $M^+$, and matrix multiplication uses
             `@`.
             </details>
@@ -3275,11 +3277,13 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
                upper bound follow from a finite block?
 
             <details><summary>Hint 1</summary>
+
             Concatenate the row word and column word. Thus the entry in row `0`,
             column `1` is $\Pr(01)$, not $\Pr(1\mid0)$.
             </details>
 
             <details><summary>Hint 2</summary>
+
             The empty suffix gives $H_{h,\epsilon}=\Pr(h)$, while the next symbol
             must be either `0` or `1`.
             </details>
@@ -3396,14 +3400,14 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
                What distinction does normalization remove?
             3. The finite rows agree only on $\{\epsilon,0,1\}$. Why does that
                not yet prove $0\sim10$ under the all-tests definition?
-            4. Now adopt the simplest first-order continuation proposed in CORE
-               1. Show that every nonempty history ending in `0` is equivalent,
+            4. Now adopt the simplest first-order continuation proposed in CORE 1.
+               Show that every nonempty history ending in `0` is equivalent,
                and likewise for `1`. Identify the two recurrent predictive
                states and label their token-conditioned transitions. Is
                $\epsilon$ equivalent to either one, or is it a distinct
                transient predictive state?
 
-            <details><summary>Hint</summary>
+            <details><summary>Hint 1</summary>
             $H_{10,\cdot}=(\Pr(10),\Pr(100),\Pr(101))$.
             </details>
 
@@ -3603,6 +3607,7 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
             </details>
 
             <details><summary>Hint 2</summary>
+
             For the update after `0`, compute
             $p'=\Pr(00\mid h)/\Pr(0\mid h)$; use the analogous expression after
             `1`.
@@ -3814,6 +3819,7 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
                relationship between HMM beliefs and PSR coordinates.
 
             <details><summary>Hint 1</summary>
+
             From $S_0$, `0` is certain; from $S_1$, it is impossible; from
             $S_R$, it has probability $1/2$. Two zeros in a row can begin only
             from $S_R$.
