@@ -3951,7 +3951,7 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
             f(w)=\sum_{x\in\mathcal A}f(wx).
             $$
 
-            Equivalently, the weights sum to one separately at every fixed word
+            Consequently, the weights sum to one separately at every fixed word
             length. This is not a probability distribution over the set of all
             finite words. To model probabilities of **completed** finite strings
             instead, one needs termination semantics, usually an end-of-sequence
