@@ -101,7 +101,7 @@ def plato_geometry_epigraph() -> dict[str, Any]:
         > “God always geometrizes.”
         >
         > — Saying attributed to **Plato**, reported by **Plutarch**,
-        > [*Table Talk* 8.2 (*Moralia* 718B–C)](https://topostext.org/work/297#718B)
+        > [*Table Talk* 8.2 (*Moralia* 718B–C)](https://topostext.org/work/297#718b)
         """,
         ["epigraph"],
     )
