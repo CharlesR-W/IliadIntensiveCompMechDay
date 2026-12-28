@@ -4451,7 +4451,7 @@ def notebook_3(show_solutions: bool) -> dict[str, Any]:
               Hankel singular values—the singular values of the past-to-future
               Hankel operator.
             - **Balanced truncation.** Retaining the first $r$ balanced
-              coordinates preserves asymptotic stability and, in both standard
+              coordinates (with $\sigma_r>\sigma_{r+1}$) preserves asymptotic stability and, in both standard
               discrete- and continuous-time settings, obeys
 
               $$
