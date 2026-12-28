@@ -51,6 +51,9 @@ def code(source: str, tags: list[str] | None = None) -> dict[str, Any]:
     if "provided-code" in actual_tags:
         metadata["collapsed"] = True
         metadata["jupyter"] = {"source_hidden": True}
+        # Colab hides the code of a cell only in form view, which needs a title.
+        metadata["cellView"] = "form"
+        source = "# @title " + source.removeprefix("# ")
     return {
         "cell_type": "code",
         "execution_count": None,
